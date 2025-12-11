@@ -63,6 +63,16 @@ def set_stage_devices(
         mem_get_info_fn = torch.npu.mem_get_info
         get_device_name_fn = torch.npu.get_device_name
         device_type_label = "NPU"
+    elif device_type == "hpu":
+        import habana_frameworks.torch  # noqa: WPS433
+
+        is_available_fn = torch.hpu.is_available
+        set_device_fn = torch.hpu.set_device
+        device_count_fn = torch.hpu.device_count
+        get_device_properties_fn = torch.hpu.get_device_properties
+        mem_get_info_fn = torch.hpu.mem_get_info
+        get_device_name_fn = torch.hpu.get_device_name
+        device_type_label = "HPU"
     elif device_type == "cuda":
         import torch  # noqa: WPS433
 

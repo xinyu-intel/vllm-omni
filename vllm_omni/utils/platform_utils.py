@@ -47,6 +47,10 @@ def get_diffusion_worker_class() -> type:
         from vllm_omni.diffusion.worker.npu.npu_worker import NPUWorkerProc
 
         return NPUWorkerProc
+    elif device_type == "hpu":
+        from vllm_omni.diffusion.worker.hpu.hpu_worker import HPUWorkerProc
+
+        return HPUWorkerProc
     else:
         # Default to GPU worker for cuda and other devices
         from vllm_omni.diffusion.worker.gpu_worker import WorkerProc
